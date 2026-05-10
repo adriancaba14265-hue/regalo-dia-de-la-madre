@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para alguien muy especial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-gold: #e2c792;
+            --deep-rose: #7d4f50;
+            --bg-gradient: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-gradient);
+            font-family: 'Quicksand', sans-serif;
+            color: #4a4a4a;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Fondo dinámico */
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0; z-index: -1;
+            width: 100%; height: 100%;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .typing-container {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            color: var(--deep-rose);
+            margin-bottom: 1rem;
+        }
+
+        .scroll-hint {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: var(--soft-gold);
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+        }
+
+        /* Contenedor del Mensaje */
+        .content-section {
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .message-card {
+            max-width: 700px;
+            background: var(--glass);
+            padding: clamp(30px, 8vw, 60px);
+            border-radius: 40px 0 40px 0;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.05);
+            line-height: 1.9;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s ease-out;
+        }
+
+        .message-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-card::before {
+            content: "“";
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 8rem;
+            color: var(--soft-gold);
+            font-family: 'Playfair Display', serif;
+            opacity: 0.3;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--deep-rose);
+        }
+
+        .text-body p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--deep-rose);
+            font-weight: 500;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: right;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--soft-gold);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <header>
+        <div class="typing-container" id="typewriter"></div>
+        <div class="scroll-hint">Desliza para leer</div>
+    </header>
+
+    <section class="content-section">
+        <div class="message-card" id="card">
+            <h2>Hola, Suegritaaa</h2>
+            <div class="text-body">
+                <p>Quería enviarle este detalle porque creo que las palabras, cuando se dedican con tiempo, tienen un valor especial. A veces el día a día va tan rápido que no nos detenemos a decir lo que realmente pensamos.</p>
+                
+                <p>Hoy, en el Día de la Madre, pensaba en lo afortunado que soy. No solo por la vida que estoy construyendo, sino por la familia de la cual ahora me siento parte. Es imposible no notar la huella que usted ha dejado en su hija; <span class="highlight">su dulzura, su forma de ver la vida y su fortaleza vienen directamente de usted.</span></p>
+                
+                <p>Gracias por recibirme siempre con una sonrisa y por ser el ejemplo de mujer que ella tanto admira. Ver la relación que tienen me hace respetar muchísimo más el trabajo, el amor y la paciencia que usted le ha puesto a su hogar durante todos estos años.</p>
+                
+                <p>Espero que hoy se sienta muy querida, no solo por sus hijos, sino por todos los que vemos en usted a una persona excepcional. Disfrute mucho su día, porque se lo merece más que nadie.</p>
+
+                <p>De parte mia, le deseo lo mejor para su familia y en especial a usted al ser la que quiere que su familia salga adelante y nunca se rindio, Admiro demasiado lo que hace dia a dia es algo increible... como mi mayor deseo para usted, es que nunca se rinda y que en el futuro pueda vivir una vida tranquila como la merece</p>
+                
+                <div class="footer-note">Con mucho cariño y respeto.Su yerno Adrian (PD: Mi mama le manda feliz dia a usted tambien) </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. Efecto Máquina de Escribir
+        const text = "Para una gran mujer y madre...";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        window.onload = typeWriter;
+
+        // 2. Aparecer tarjeta con Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        observer.observe(document.getElementById('card'));
+
+        // 3. Fondo de partículas sutiles (Canvas)
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(226, 199, 146, 0.3)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        createParticles();
+        animate();
+    </script>
+</body>
+</html>
+    
